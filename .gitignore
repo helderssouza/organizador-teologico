@@ -11,6 +11,7 @@ app_pkgs/
 build/
 dist/
 .tmp/
+tools/
 tmp_supported_names.txt
 Teologia/
 99_DUPLICADOS/
