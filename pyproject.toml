@@ -1,0 +1,15 @@
+[project]
+name = "teoliv"
+version = "0.1.0"
+description = "Local app for organizing theological libraries, managing duplicates, and generating searchable Excel catalogs."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "TEOliv contributors" }
+]
+dependencies = [
+  "streamlit==1.44.1",
+  "openpyxl==3.1.5",
+  "et-xmlfile==2.0.0",
+]

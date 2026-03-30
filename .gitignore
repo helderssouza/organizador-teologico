@@ -1,0 +1,13 @@
+__pycache__/
+.streamlit/secrets.toml
+.venv/
+venv/
+vendor_lib/
+xlsx_lib/
+wheels/
+tmp_supported_names.txt
+Teologia/
+99_DUPLICADOS/
+*.pyc
+*.pyo
+*.pyd
