@@ -6,9 +6,6 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
-VENDOR_DIR = ROOT_DIR / "xlsx_lib"
-if str(VENDOR_DIR) not in sys.path:
-    sys.path.insert(0, str(VENDOR_DIR))
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
@@ -16,7 +13,7 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from organizador_teologico import KNOWN_SUBTHEMES, SUPPORTED_EXTENSIONS, infer_author_and_title, normalize_text
 
 
-TEOLOGIA_ROOT = ROOT_DIR / "Teologia"
+DEFAULT_LIBRARY_ROOT = ROOT_DIR / "Teologia"
 EXCLUDED_ACTIVE_ROOTS = {"99_DUPLICADOS"}
 HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
 HEADER_FONT = Font(color="FFFFFF", bold=True)
@@ -44,7 +41,7 @@ def detect_language(relative_path: Path) -> str:
     parts = list(relative_path.parts)
     if len(parts) >= 2 and parts[0] == "09_IDIOMAS":
         return parts[1]
-    return "Português"
+    return "Portugues"
 
 
 def detect_area_and_subfolder(relative_path: Path) -> tuple[str, str]:
@@ -52,18 +49,14 @@ def detect_area_and_subfolder(relative_path: Path) -> tuple[str, str]:
     if not parts:
         return "", ""
     if parts[0] == "09_IDIOMAS" and len(parts) >= 4:
-        area = parts[2]
-        subfolder = parts[3] if len(parts) >= 4 else ""
-        return area, subfolder
+        return parts[2], parts[3]
     if parts[0] in {"99_A_CLASSIFICAR", "99_DUPLICADOS"}:
         if len(parts) >= 3:
             return parts[1], parts[2]
         if len(parts) >= 2:
             return parts[1], ""
         return parts[0], ""
-    area = parts[0]
-    subfolder = parts[1] if len(parts) >= 2 else ""
-    return area, subfolder
+    return parts[0], parts[1] if len(parts) >= 2 else ""
 
 
 def infer_subtheme_from_name(path: Path) -> str:
@@ -127,7 +120,7 @@ def write_sheet(ws, rows: list[dict[str, str]]) -> None:
     ws.freeze_panes = "A2"
     ws.auto_filter.ref = ws.dimensions
 
-    widths = {}
+    widths: dict[int, int] = {}
     for row in ws.iter_rows(values_only=True):
         for index, value in enumerate(row, start=1):
             text = "" if value is None else str(value)
@@ -139,7 +132,10 @@ def write_sheet(ws, rows: list[dict[str, str]]) -> None:
 
 def build_summary_rows(records: list[dict[str, str]], key_name: str) -> list[dict[str, str]]:
     counts = Counter(record[key_name] or "(vazio)" for record in records)
-    return [{"Agrupamento": key, "Quantidade": str(count)} for key, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))]
+    return [
+        {"Agrupamento": key, "Quantidade": str(count)}
+        for key, count in sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    ]
 
 
 def write_instructions(ws) -> None:
@@ -147,7 +143,7 @@ def write_instructions(ws) -> None:
         ("Como usar",),
         ("1. Use os filtros da linha 1 da aba Biblioteca para pesquisar por Area, Subpasta, Autor, Titulo ou Idioma.",),
         ("2. A coluna Busca_Normalizada ajuda a encontrar palavras sem acento, por exemplo: justica, alianca, teologia biblica.",),
-        ("3. Para consultas mais específicas, combine filtros. Exemplo: Area = 01_BIBLICO e Subpasta = Teologia_Biblica.",),
+        ("3. Para consultas mais especificas, combine filtros. Exemplo: Area = 01_BIBLICO e Subpasta = Teologia_Biblica.",),
         ("4. A aba Duplicados_Quarentena mostra o que foi movido para 99_DUPLICADOS.",),
     ]
     for line in lines:
@@ -182,15 +178,16 @@ def create_workbook(active_records: list[dict[str, str]], quarantine_records: li
     return workbook
 
 
-def create_catalog_xlsx(output_root: Path | None = None) -> Path:
-    active_files = collect_files(TEOLOGIA_ROOT, include_quarantine=False)
-    quarantine_files = collect_files(TEOLOGIA_ROOT, include_quarantine=True)
+def create_catalog_xlsx(library_root: Path | None = None, output_root: Path | None = None) -> Path:
+    root = library_root or DEFAULT_LIBRARY_ROOT
+    active_files = collect_files(root, include_quarantine=False)
+    quarantine_files = collect_files(root, include_quarantine=True)
 
-    active_records = [build_record(path, TEOLOGIA_ROOT) for path in active_files]
-    quarantine_records = [build_record(path, TEOLOGIA_ROOT) for path in quarantine_files]
+    active_records = [build_record(path, root) for path in active_files]
+    quarantine_records = [build_record(path, root) for path in quarantine_files]
 
     workbook = create_workbook(active_records, quarantine_records)
-    final_root = output_root or TEOLOGIA_ROOT
+    final_root = output_root or root
     output_path = final_root / f"catalogo_biblioteca_teologica_{datetime.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
     workbook.save(output_path)
     return output_path

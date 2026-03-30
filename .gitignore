@@ -1,10 +1,16 @@
 __pycache__/
 .streamlit/secrets.toml
 .venv/
+.venv-build/
 venv/
 vendor_lib/
 xlsx_lib/
 wheels/
+app_lib/
+app_pkgs/
+build/
+dist/
+.tmp/
 tmp_supported_names.txt
 Teologia/
 99_DUPLICADOS/
