@@ -1,6 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 
 from pathlib import Path
+from PyInstaller.utils.hooks import copy_metadata
 
 
 root = Path(r"C:\organizador_teologico")
@@ -13,6 +14,11 @@ datas = [
     (str(root / "streamlit_app.py"), "."),
     (str(root / ".streamlit" / "config.toml"), ".streamlit"),
 ]
+datas += copy_metadata("streamlit")
+datas += copy_metadata("openpyxl")
+datas += copy_metadata("pandas")
+datas += copy_metadata("pyarrow")
+datas += copy_metadata("numpy")
 
 
 a = Analysis(
