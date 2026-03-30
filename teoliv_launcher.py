@@ -15,18 +15,18 @@ def main() -> int:
     app_path = root_dir / "app.py"
 
     sys.path.insert(0, str(root_dir))
-    from streamlit.web.cli import main as streamlit_main
+    from streamlit.web import bootstrap
 
-    sys.argv = [
-        "streamlit",
-        "run",
+    bootstrap.run(
         str(app_path),
-        "--server.headless",
-        "true",
-        "--browser.gatherUsageStats",
-        "false",
-    ]
-    return streamlit_main()
+        False,
+        [],
+        {
+            "server.headless": False,
+            "browser.gatherUsageStats": False,
+        },
+    )
+    return 0
 
 
 if __name__ == "__main__":
