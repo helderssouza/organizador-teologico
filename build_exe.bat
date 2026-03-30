@@ -1,6 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+set PYTHONNOUSERSITE=1
 
 if not exist ".venv-build\Scripts\python.exe" (
     python -m venv .venv-build
