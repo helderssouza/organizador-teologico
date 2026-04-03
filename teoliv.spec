@@ -6,6 +6,7 @@ from PyInstaller.utils.hooks import copy_metadata
 
 root = Path(r"C:\organizador_teologico")
 datas = [
+    (str(root / "app_simple.py"), "."),
     (str(root / "app.py"), "."),
     (str(root / "app_config.py"), "."),
     (str(root / "organizador_teologico.py"), "."),

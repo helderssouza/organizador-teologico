@@ -11,12 +11,36 @@ from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 
-import streamlit as st
+# Configure logging early
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
+logger = logging.getLogger(__name__)
 
-from app_config import APP_DESCRIPTION, APP_NAME, APP_TAGLINE
-from deduplicar_teologia import process_duplicates
-from gerar_catalogo_xlsx import create_catalog_xlsx
-from organizador_teologico import process_files
+try:
+    import streamlit as st
+    logger.info("✓ Streamlit imported successfully")
+except ImportError as e:
+    print(f"ERROR: Failed to import streamlit: {e}")
+    print("Please install streamlit: pip install streamlit")
+    raise
+
+try:
+    from app_config import APP_DESCRIPTION, APP_NAME, APP_TAGLINE
+    logger.info("✓ App config imported successfully")
+except ImportError as e:
+    logger.error(f"Failed to import app_config: {e}")
+    raise
+
+try:
+    from deduplicar_teologia import process_duplicates
+    from gerar_catalogo_xlsx import create_catalog_xlsx
+    from organizador_teologico import process_files
+    logger.info("✓ Processing modules imported successfully")
+except ImportError as e:
+    logger.error(f"Failed to import processing modules: {e}")
+    raise
 
 
 SUPPORTED_ARCHIVE_NAME = "biblioteca_teologica_processada.zip"
@@ -359,15 +383,15 @@ def web_mode_layout() -> None:
         web_processing_tab()
 
 
-def main() -> None:
-    st.set_page_config(
-        page_title=APP_NAME,
-        page_icon=":books:",
-        layout="wide",
-        initial_sidebar_state="expanded",
-    )
-    inject_styles()
-    render_header()
+def render_ui() -> None:
+    """Render the main UI (called after page config is set)."""
+    try:
+        inject_styles()
+        render_header()
+    except Exception as e:
+        logger.error(f"Failed to render header: {e}")
+        st.error(f"Erro ao renderizar interface: {e}")
+        return
 
     mode = st.radio(
         "Modo de uso",
@@ -390,6 +414,11 @@ def main() -> None:
         st.write("Use a coluna `Busca_Normalizada` para termos como `justica`, `alianca`, `teologia biblica`.")
         st.markdown("**Deploy web**")
         st.write("No modo web, envie um ZIP da biblioteca e baixe o ZIP processado ao final.")
+
+
+def main() -> None:
+    """Main entry point - renders the UI."""
+    render_ui()
 
 
 if __name__ == "__main__":

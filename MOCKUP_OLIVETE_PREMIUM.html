@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OLIVETE - Painel Premium</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --olivete-green: #003322;
+            --olivete-sand: #F4F1EA;
+            --olivete-gold: #C4A76D;
+            --olivete-graphite: #333333;
+            --olivete-green-light: #004d33;
+            --olivete-gold-light: #d4b896;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --bg-light: #F9F7F3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--olivete-sand);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        /* ===== LAYOUT PRINCIPAL ===== */
+        .main-container {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--olivete-green) 0%, #002919 100%);
+            color: white;
+            padding: 40px 0;
+            position: relative;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+            overflow-y: auto;
+        }
+
+        .logo-section {
+            text-align: center;
+            padding: 0 20px;
+            margin-bottom: 50px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 30px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 15px;
+            background: rgba(196, 167, 109, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            border: 2px solid var(--olivete-gold);
+        }
+
+        .logo-text h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin: 0;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 25px;
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: rgba(196, 167, 109, 0.1);
+            color: white;
+            border-left-color: var(--olivete-gold);
+        }
+
+        .nav-link.active {
+            background: rgba(196, 167, 109, 0.2);
+            color: var(--olivete-gold);
+            border-left-color: var(--olivete-gold);
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            background: linear-gradient(135deg, var(--olivete-sand) 0%, var(--bg-light) 100%);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: white;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #f0eBE0;
+        }
+
+        .header-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--olivete-green);
+            margin-bottom: 4px;
+        }
+
+        .header-left p {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .btn-import {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--olivete-gold), #d4941f);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(196, 167, 109, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-import:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(196, 167, 109, 0.4);
+        }
+
+        /* ===== CONTENT AREA ===== */
+        .content {
+            padding: 40px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, var(--olivete-green) 0%, var(--olivete-green-light) 100%);
+            color: white;
+            padding: 50px 40px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 32px rgba(0, 51, 34, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(196, 167, 109, 0.05);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 16px;
+            opacity: 0.95;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        /* ===== CARDS DE STATUS ===== */
+        .status-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .status-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(196, 167, 109, 0.15);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .status-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+        }
+
+        .status-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .status-card-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .status-card-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--olivete-gold), #e8b04b);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0.9;
+        }
+
+        .status-card-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 700;
+            color: var(--olivete-green);
+            margin-bottom: 10px;
+        }
+
+        .status-card-footer {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .status-card-footer span {
+            color: var(--olivete-gold);
+            font-weight: 600;
+        }
+
+        /* ===== SEÇÃO DE FUNÇÕES ===== */
+        .functions-section h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            color: var(--olivete-green);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .functions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .function-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(196, 167, 109, 0.15);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .function-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .function-card-header {
+            background: linear-gradient(135deg, #f9f7f3, #f0eBE0);
+            padding: 35px 30px;
+            text-align: center;
+            border-bottom: 1px solid #f0eBE0;
+        }
+
+        .function-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--olivete-gold), #e8b04b);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+            box-shadow: 0 4px 15px rgba(196, 167, 109, 0.3);
+        }
+
+        .function-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--olivete-green);
+            margin-bottom: 8px;
+        }
+
+        .function-subtitle {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .function-card-body {
+            padding: 25px 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .function-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .function-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .function-features li {
+            padding: 8px 0;
+            font-size: 13px;
+            color: var(--text-secondary);
+            padding-left: 24px;
+            position: relative;
+        }
+
+        .function-features li:before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--olivete-gold);
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .function-btn {
+            background: linear-gradient(135deg, var(--olivete-green), var(--olivete-green-light));
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .function-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 51, 34, 0.3);
+        }
+
+        /* ===== PROGRESS BAR ELEGANTE ===== */
+        .progress-demo {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            margin-top: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(196, 167, 109, 0.15);
+            display: none;
+        }
+
+        .progress-demo.show {
+            display: block;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .progress-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--olivete-green);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: #e0d7ce;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--olivete-gold), #e8b04b);
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(196, 167, 109, 0.4);
+        }
+
+        .progress-text {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        /* ===== SCROLLBAR CUSTOMIZADO ===== */
+        .main-content::-webkit-scrollbar,
+        .sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .main-content::-webkit-scrollbar-track,
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .main-content::-webkit-scrollbar-thumb {
+            background: rgba(0, 51, 34, 0.2);
+            border-radius: 4px;
+        }
+
+        .main-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 51, 34, 0.4);
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(196, 167, 109, 0.3);
+            border-radius: 4px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 20px 0;
+                max-height: 70px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                display: flex;
+                align-items: center;
+            }
+
+            .logo-section {
+                margin-bottom: 0;
+                padding-bottom: 0;
+                border-bottom: none;
+                min-width: 200px;
+            }
+
+            .nav-menu {
+                display: flex;
+                gap: 0;
+            }
+
+            .nav-link {
+                padding: 16px 15px;
+                white-space: nowrap;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .hero {
+                padding: 30px 20px;
+            }
+
+            .hero h2 {
+                font-size: 24px;
+            }
+
+            .status-cards,
+            .functions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                        <!-- Sombra base do livro -->
+                        <path d="M20 85 Q60 95 100 85" fill="#00331a" opacity="0.3"/>
+                        
+                        <!-- Capa traseira esquerda (verde escuro) -->
+                        <path d="M18 18 L45 15 L45 88 L18 88 Z" fill="#002817" stroke="#003322" stroke-width="1.5"/>
+                        
+                        <!-- Capa dianteira esquerda (verde profundo) -->
+                        <path d="M20 16 L47 13 L47 86 L20 86 Z" fill="#003322" stroke="#C4A76D" stroke-width="2"/>
+                        
+                        <!-- Páginas internas esquerda com textura -->
+                        <g opacity="0.8">
+                            <line x1="25" y1="25" x2="42" y2="23" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="25" y1="35" x2="42" y2="33" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="25" y1="45" x2="42" y2="43" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="25" y1="55" x2="42" y2="53" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="25" y1="65" x2="42" y2="63" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="25" y1="75" x2="42" y2="73" stroke="#004d33" stroke-width="0.8"/>
+                        </g>
+                        
+                        <!-- Dobradiça central (coluna vertebral) -->
+                        <rect x="55" y="14" width="10" height="74" fill="#001f14" stroke="#003322" stroke-width="1"/>
+                        
+                        <!-- Brilho na dobradiça -->
+                        <rect x="56" y="15" width="3" height="72" fill="#C4A76D" opacity="0.4"/>
+                        
+                        <!-- Capa dianteira direita (verde profundo) -->
+                        <path d="M65 13 L92 16 L92 86 L65 86 Z" fill="#003322" stroke="#C4A76D" stroke-width="2"/>
+                        
+                        <!-- Capa traseira direita (verde escuro) -->
+                        <path d="M63 15 L90 18 L90 88 L63 88 Z" fill="#002817" stroke="#003322" stroke-width="1.5"/>
+                        
+                        <!-- Páginas internas direita com textura -->
+                        <g opacity="0.8">
+                            <line x1="78" y1="24" x2="87" y2="26" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="78" y1="34" x2="87" y2="36" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="78" y1="44" x2="87" y2="46" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="78" y1="54" x2="87" y2="56" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="78" y1="64" x2="87" y2="66" stroke="#004d33" stroke-width="0.8"/>
+                            <line x1="78" y1="74" x2="87" y2="76" stroke="#004d33" stroke-width="0.8"/>
+                        </g>
+                        
+                        <!-- Marcador em ouro (lateral direito) -->
+                        <ellipse cx="105" cy="35" rx="5" ry="18" fill="#C4A76D" opacity="0.9"/>
+                        <path d="M100 35 L110 37 L108 53 Z" fill="#d4941f" opacity="0.7"/>
+                        
+                        <!-- Páginas visíveis (efeito de profundidade) -->
+                        <path d="M50 20 L55 18 L55 86 L50 88 Z" fill="#F4F1EA" stroke="#e0d7ce" stroke-width="1" opacity="0.9"/>
+                        <path d="M52 21 L57 19 L57 85 L52 87 Z" fill="#faf8f5" stroke="#f0eBE0" stroke-width="0.8" opacity="0.7"/>
+                        
+                        <!-- Reflexo/brilho no livro -->
+                        <path d="M70 20 Q75 22 74 35" stroke="#C4A76D" stroke-width="2" opacity="0.5" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h2>OLIVETE</h2>
+                    <p>Painel Premium</p>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" data-icon="home">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                        <span>Painel</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-icon="library">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M4 6h16v2H4zm0 5h16v2H4zm0 5h16v2H4z"/>
+                        </svg>
+                        <span>Biblioteca</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-icon="classify">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z"/>
+                        </svg>
+                        <span>Classificação</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-icon="duplicates">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                        </svg>
+                        <span>Duplicados</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" data-icon="reports">
+                        <svg class="nav-icon" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/>
+                        </svg>
+                        <span>Relatórios</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-left">
+                    <h1>Painel</h1>
+                    <p>Bem-vindo ao seu organizador teológico</p>
+                </div>
+                <button class="btn-import" onclick="startAnimation()">
+                    + Importar Pasta de Livros
+                </button>
+            </header>
+
+            <!-- CONTENT -->
+            <div class="content">
+                <!-- HERO SECTION -->
+                <div class="hero">
+                    <div class="hero-content">
+                        <h2>Organize, classifique e consulte sua biblioteca teológica digital</h2>
+                        <p>Uma solução completa para gerenciar sua coleção de livros eletrônicos com inteligência, elegância e eficiência.</p>
+                    </div>
+                </div>
+
+                <!-- STATUS CARDS -->
+                <div class="status-cards">
+                    <div class="status-card">
+                        <div class="status-card-header">
+                            <div class="status-card-title">Total de Livros</div>
+                            <div class="status-card-icon">📚</div>
+                        </div>
+                        <div class="status-card-value">1,247</div>
+                        <div class="status-card-footer">
+                            <span>+12</span> adicionados este mês
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card-header">
+                            <div class="status-card-title">Categorias Detectadas</div>
+                            <div class="status-card-icon">📁</div>
+                        </div>
+                        <div class="status-card-value">35</div>
+                        <div class="status-card-footer">
+                            Em <span>8 áreas</span> teológicas principais
+                        </div>
+                    </div>
+
+                    <div class="status-card">
+                        <div class="status-card-header">
+                            <div class="status-card-title">Arquivos Duplicados</div>
+                            <div class="status-card-icon">🔍</div>
+                        </div>
+                        <div class="status-card-value">24</div>
+                        <div class="status-card-footer">
+                            Detectados e <span>prontos</span> para revisar
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FUNCTIONS SECTION -->
+                <div class="functions-section">
+                    <h3>Operações Principais</h3>
+                    <div class="functions-grid">
+                        <!-- Card 1: Classificação -->
+                        <div class="function-card">
+                            <div class="function-card-header">
+                                <div class="function-icon">💡</div>
+                                <h4 class="function-title">Classificação Automática</h4>
+                                <p class="function-subtitle">Organizar Biblioteca</p>
+                            </div>
+                            <div class="function-card-body">
+                                <p class="function-description">
+                                    Classifica e organiza seus livros automaticamente de acordo com a estrutura teológica moderna.
+                                </p>
+                                <ul class="function-features">
+                                    <li>Classificação por temas teológicos</li>
+                                    <li>Estrutura de pastas automática</li>
+                                    <li>8 áreas + 35+ subcategorias</li>
+                                    <li>Modo teste antes de aplicar</li>
+                                </ul>
+                                <button class="function-btn" onclick="startAnimation()">Iniciar</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Duplicados -->
+                        <div class="function-card">
+                            <div class="function-card-header">
+                                <div class="function-icon">🔍</div>
+                                <h4 class="function-title">Detector de Duplicados</h4>
+                                <p class="function-subtitle">Limpar Biblioteca</p>
+                            </div>
+                            <div class="function-card-body">
+                                <p class="function-description">
+                                    Identifica e remove ou move arquivos duplicados usando análise de hash e similaridade de nomes.
+                                </p>
+                                <ul class="function-features">
+                                    <li>Detecção por hash de conteúdo</li>
+                                    <li>Identificação de variações</li>
+                                    <li>Mover para quarentena</li>
+                                    <li>Deletar com confirmação</li>
+                                </ul>
+                                <button class="function-btn" onclick="startAnimation()">Iniciar</button>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Catálogo -->
+                        <div class="function-card">
+                            <div class="function-card-header">
+                                <div class="function-icon">📊</div>
+                                <h4 class="function-title">Exportar para Excel</h4>
+                                <p class="function-subtitle">Gerar Catálogo</p>
+                            </div>
+                            <div class="function-card-body">
+                                <p class="function-description">
+                                    Cria uma planilha Excel completa com índice pesquisável e filtros avançados de sua biblioteca.
+                                </p>
+                                <ul class="function-features">
+                                    <li>Índice completo com 35+ campos</li>
+                                    <li>Filtros por tema, autor, ano</li>
+                                    <li>3 abas estruturadas</li>
+                                    <li>Aba de quarentena para análise</li>
+                                </ul>
+                                <button class="function-btn" onclick="startAnimation()">Gerar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEMO: PROGRESS BAR -->
+                <div class="progress-demo" id="progressDemo">
+                    <div class="progress-title">⏳ Processando Biblioteca...</div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar-fill" id="progressFill"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">0%</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        function startAnimation() {
+            const demo = document.getElementById('progressDemo');
+            const fill = document.getElementById('progressFill');
+            const text = document.getElementById('progressText');
+
+            demo.classList.add('show');
+            fill.style.width = '0%';
+            text.textContent = '0%';
+
+            let width = 0;
+            const interval = setInterval(() => {
+                width += Math.random() * 25;
+                if (width >= 100) width = 100;
+                fill.style.width = width + '%';
+                text.textContent = Math.round(width) + '%';
+
+                if (width === 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        text.textContent = '✓ Concluído com Sucesso!';
+                    }, 300);
+                }
+            }, 300);
+        }
+
+        // Adicionar interatividade aos links do menu
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

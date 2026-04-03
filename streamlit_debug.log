@@ -1,0 +1,12 @@
+2026-04-03 09:29:17.787 No singleton. Registering one.
+2026-04-03 09:29:17.790 Watcher created for C:\organizador_teologico\.streamlit\config.toml
+2026-04-03 09:29:17.900 Starting server...
+2026-04-03 09:29:17.901 Serving static content from C:\organizador_teologico\.venv\Lib\site-packages\streamlit\static
+2026-04-03 09:29:17.908 Server started on port 8501
+2026-04-03 09:29:17.908 Runtime state: RuntimeState.INITIAL -> RuntimeState.NO_SESSIONS_CONNECTED
+
+  You can now view your Streamlit app in your browser.
+
+  URL: http://127.0.0.1:8501
+
+2026-04-03 09:29:18.272 Setting up signal handler

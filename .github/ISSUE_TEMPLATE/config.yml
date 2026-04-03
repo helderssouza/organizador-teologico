@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 Discussões
+    url: https://github.com/seu-usuario/organizador-teologico/discussions
+    about: Perguntas gerais e ideias
+  - name: 📧 Email
+    url: mailto:seu-email@exemplo.com
+    about: Contate os mantenedores

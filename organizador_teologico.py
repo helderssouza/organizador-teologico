@@ -649,11 +649,15 @@ COMMENTARY_EXCLUSION_MARKERS = {
 }
 
 RESEARCH_SOURCES = [
-    ("Cultura Crista", "https://www.cep.org.br/?s={query}"),
+    ("Amazon", "https://www.amazon.com.br/s?k={query}"),
+    ("Mercado Livre", "https://lista.mercadolivre.com.br/{query}"),
+    ("Cultura Cristã", "https://www.cep.org.br/?s={query}"),
     ("Editora Fiel", "https://editorafiel.com.br/?s={query}&post_type=product"),
+    ("Editora Vida", "https://www.editoravida.com.br/?s={query}"),
+    ("Editora Vida Nova", "https://www.vidanova.com.br/?s={query}&post_type=product"),
     ("Monergismo", "https://www.google.com/search?q=site%3Amonergismo.com+{query}"),
-    ("Vida Nova", "https://www.vidanova.com.br/?s={query}&post_type=product"),
-    ("YouTube", "https://www.youtube.com/results?search_query={query}"),
+    ("Google Books", "https://books.google.com/books?q={query}"),
+    ("Project Gutenberg", "https://www.gutenberg.org/ebooks/search/?query={query}"),
 ]
 
 SPECIAL_TITLE_RULES = [
@@ -2001,6 +2005,11 @@ def unique_destination(destination_dir: Path, desired_name: str, current_path: P
 
 
 def write_report(report_path: Path, rows: list[dict[str, str]]) -> None:
+    """Write report as Excel file with filtering and formatting."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.utils import get_column_letter
+    
     fieldnames = [
         "nome_original",
         "novo_nome",
@@ -2012,10 +2021,58 @@ def write_report(report_path: Path, rows: list[dict[str, str]]) -> None:
         "caminho_final",
         "status",
     ]
-    with report_path.open("w", newline="", encoding="utf-8-sig") as csv_file:
-        writer = csv.DictWriter(csv_file, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
+    
+    # Change extension from .csv to .xlsx
+    xlsx_path = report_path.with_suffix('.xlsx')
+    
+    # Create workbook
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Relatório"
+    
+    # Write headers with formatting
+    header_fill = PatternFill(start_color="143642", end_color="143642", fill_type="solid")
+    header_font = Font(color="FFFFFF", bold=True)
+    
+    for col_num, fieldname in enumerate(fieldnames, 1):
+        cell = ws.cell(row=1, column=col_num)
+        cell.value = fieldname
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    
+    # Write data
+    for row_num, row in enumerate(rows, 2):
+        for col_num, fieldname in enumerate(fieldnames, 1):
+            cell = ws.cell(row=row_num, column=col_num)
+            cell.value = row.get(fieldname, "")
+            cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    
+    # Set column widths
+    column_widths = {
+        "nome_original": 25,
+        "novo_nome": 30,
+        "extensao": 10,
+        "area": 15,
+        "subpasta": 20,
+        "idioma": 12,
+        "fonte_pesquisa": 20,
+        "caminho_final": 35,
+        "status": 15,
+    }
+    
+    for col_num, fieldname in enumerate(fieldnames, 1):
+        ws.column_dimensions[get_column_letter(col_num)].width = column_widths.get(fieldname, 15)
+    
+    # Add autofilter
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(fieldnames))}{len(rows) + 1}"
+    
+    # Save workbook
+    wb.save(xlsx_path)
+    LOGGER.info("Relatório salvo em %s", xlsx_path)
+    
+    # Keep original report_path for compatibility (it will be .xlsx now)
+    report_path = xlsx_path
 
 
 def process_files(
@@ -2085,7 +2142,7 @@ def process_files(
         )
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    report_path = target_root / f"relatorio_organizacao_{timestamp}.csv"
+    report_path = target_root / f"relatorio_organizacao_{timestamp}.xlsx"
     write_report(report_path, report_rows)
     LOGGER.info("Relatorio salvo em %s", report_path)
     return report_path

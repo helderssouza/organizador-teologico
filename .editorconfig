@@ -1,0 +1,42 @@
+# EditorConfig ajuda a manter estilos de código consistentes
+# para múltiplos desenvolvedores trabalhando no mesmo projeto
+# https://editorconfig.org
+
+root = true
+
+# Todos os arquivos
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# Arquivos Python
+[*.py]
+indent_style = space
+indent_size = 4
+max_line_length = 100
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+max_line_length = off
+
+# JSON
+[*.json]
+indent_style = space
+indent_size = 2
+
+# YAML
+[*.{yml,yaml}]
+indent_style = space
+indent_size = 2
+
+# TOML
+[*.toml]
+indent_style = space
+indent_size = 2
+
+# Batch files
+[*.{bat,cmd}]
+end_of_line = crlf

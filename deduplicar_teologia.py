@@ -196,6 +196,11 @@ def windows_safe_path(path: Path) -> str:
 
 
 def write_report(report_path: Path, rows: list[dict[str, str]]) -> None:
+    """Write report as Excel file with filtering and formatting."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill, Alignment
+    from openpyxl.utils import get_column_letter
+    
     fieldnames = [
         "tipo",
         "arquivo_mantido",
@@ -208,10 +213,59 @@ def write_report(report_path: Path, rows: list[dict[str, str]]) -> None:
         "destino_removido",
         "status",
     ]
-    with report_path.open("w", newline="", encoding="utf-8-sig") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(rows)
+    
+    # Change extension from .csv to .xlsx
+    xlsx_path = report_path.with_suffix('.xlsx')
+    
+    # Create workbook
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Duplicados"
+    
+    # Write headers with formatting
+    header_fill = PatternFill(start_color="143642", end_color="143642", fill_type="solid")
+    header_font = Font(color="FFFFFF", bold=True)
+    
+    for col_num, fieldname in enumerate(fieldnames, 1):
+        cell = ws.cell(row=1, column=col_num)
+        cell.value = fieldname
+        cell.fill = header_fill
+        cell.font = header_font
+        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+    
+    # Write data
+    for row_num, row in enumerate(rows, 2):
+        for col_num, fieldname in enumerate(fieldnames, 1):
+            cell = ws.cell(row=row_num, column=col_num)
+            cell.value = row.get(fieldname, "")
+            cell.alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    
+    # Set column widths
+    column_widths = {
+        "tipo": 15,
+        "arquivo_mantido": 30,
+        "arquivo_removido": 30,
+        "motivo": 20,
+        "book_key": 30,
+        "hash_mantido": 20,
+        "hash_removido": 20,
+        "acao": 15,
+        "destino_removido": 30,
+        "status": 15,
+    }
+    
+    for col_num, fieldname in enumerate(fieldnames, 1):
+        ws.column_dimensions[get_column_letter(col_num)].width = column_widths.get(fieldname, 15)
+    
+    # Add autofilter
+    ws.auto_filter.ref = f"A1:{get_column_letter(len(fieldnames))}{len(rows) + 1}"
+    
+    # Save workbook
+    wb.save(xlsx_path)
+    LOGGER.info("Relatorio de duplicados salvo em %s", xlsx_path)
+    
+    # Keep original report_path for compatibility (it will be .xlsx now)
+    report_path = xlsx_path
 
 
 def process_duplicates(root: Path, dry_run: bool, delete: bool) -> Path:
@@ -227,7 +281,7 @@ def process_duplicates(root: Path, dry_run: bool, delete: bool) -> Path:
     quarantine_dir = ensure_quarantine_dir(root) if not delete else root / "99_DUPLICADOS"
 
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    report_path = root / f"relatorio_duplicados_{timestamp}.csv"
+    report_path = root / f"relatorio_duplicados_{timestamp}.xlsx"
     rows: list[dict[str, str]] = []
 
     for decision in decisions:

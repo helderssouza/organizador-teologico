@@ -109,6 +109,40 @@ On Windows, you can also use:
 run_app.bat
 ```
 
+## Troubleshooting
+
+### Port already in use
+
+If you get an error about port 8501 being in use:
+
+```bash
+streamlit run app.py --server.port 8502
+```
+
+### Verify your environment
+
+Run a quick diagnostic:
+
+```bash
+python verificar_ambiente.py
+```
+
+### Missing dependencies
+
+Install all required packages:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Cannot open the app
+
+1. Open your browser manually and go to: `http://localhost:8501`
+2. If that doesn't work, restart your Python/Streamlit process
+3. Check the GUIA_USO.md file for detailed troubleshooting
+
+See [GUIA_USO.md](GUIA_USO.md) for more troubleshooting tips in Portuguese.
+
 ## Build the Windows executable
 
 Use the included build script:
